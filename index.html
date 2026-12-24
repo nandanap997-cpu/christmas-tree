@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111026">
+  <meta name="description" content="Meet Evergreen, a little Christmas tree with a big wish, and explore an enchanted winter village together.">
+  <title>Evergreen's Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+
+  <section class="opening" id="opening" aria-labelledby="opening-title">
+    <div class="opening-sky" aria-hidden="true">
+      <div class="moon"><span></span></div>
+      <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+      <div class="shooting-star"></div>
+      <div class="opening-stars"></div>
+      <div class="aurora"></div>
+      <svg class="opening-village" viewBox="0 0 1440 650" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="snowRoof" x2="0" y2="1"><stop stop-color="#f8f2ff"/><stop offset="1" stop-color="#b9bfd7"/></linearGradient>
+          <linearGradient id="windowGlow" x2="0" y2="1"><stop stop-color="#fff3bd"/><stop offset="1" stop-color="#ffad5c"/></linearGradient>
+          <radialGradient id="windowHalo"><stop stop-color="#ffc46f" stop-opacity=".45"/><stop offset="1" stop-color="#ffc46f" stop-opacity="0"/></radialGradient>
+          <filter id="moonBlur"><feGaussianBlur stdDeviation="30"/></filter>
+        </defs>
+        <ellipse cx="1040" cy="210" rx="150" ry="150" fill="#d4c6ff" opacity=".12" filter="url(#moonBlur)"/>
+        <path d="M0 398 174 276l120 75 174-202 180 215 145-137 137 107 166-201 177 192 110-87 157 137v275H0z" fill="#292542"/>
+        <path d="m0 445 216-126 143 93 171-192 191 210 157-142 165 158 173-191 143 167 81-66v239H0z" fill="#37324f"/>
+        <path d="M0 472q210-62 429 2t461-5q275-74 550 5v176H0z" fill="#b9c3d6"/>
+        <path d="M0 520q218-65 433 5t447-2q280-65 560 4v123H0z" fill="#e1e4ee"/>
+        <g opacity=".42">
+          <ellipse cx="360" cy="452" rx="86" ry="82" fill="url(#windowHalo)"/>
+          <ellipse cx="770" cy="428" rx="108" ry="95" fill="url(#windowHalo)"/>
+          <ellipse cx="1135" cy="463" rx="75" ry="72" fill="url(#windowHalo)"/>
+        </g>
+        <g stroke="#d7d4e4" stroke-width="3" stroke-linejoin="round">
+          <path d="m256 475 110-118 112 118v107H256z" fill="#51455f"/>
+          <path d="m237 476 129-139 131 139-22 8-109-111-107 111z" fill="url(#snowRoof)"/>
+          <path d="M296 497h37v45h-37zm87 0h37v45h-37z" fill="url(#windowGlow)" stroke="#d79c68"/>
+          <path d="m626 439 143-155 147 155v148H626z" fill="#5b4b62"/>
+          <path d="m600 440 169-181 173 181-24 9-149-145-146 145z" fill="url(#snowRoof)"/>
+          <path d="M660 470h48v62h-48zm143 0h48v62h-48z" fill="url(#windowGlow)" stroke="#d79c68"/>
+          <path d="M743 510h53v78h-53z" fill="#342e48"/>
+          <path d="m1015 480 99-109 103 109v105h-202z" fill="#55475e"/>
+          <path d="m994 481 120-130 123 130-19 8-104-103-102 103z" fill="url(#snowRoof)"/>
+          <path d="M1040 503h36v43h-36zm76 0h36v43h-36z" fill="url(#windowGlow)" stroke="#d79c68"/>
+        </g>
+        <g fill="#202c39">
+          <path d="m70 529 56-149 59 149h-34l42 65H61l43-65z"/>
+          <path d="m471 554 43-116 45 116h-27l33 52h-99l34-52z"/>
+          <path d="m910 555 55-148 58 148h-34l42 64H901l44-64z"/>
+          <path d="m1250 542 49-131 52 131h-30l38 57h-89l38-57z"/>
+          <path d="m130 404 25-66 26 66z" fill="#e4e6f0"/>
+          <path d="m941 438 24-64 25 64z" fill="#e4e6f0"/>
+        </g>
+        <g fill="#ffe5aa">
+          <circle cx="314" cy="517" r="3"/><circle cx="402" cy="517" r="3"/>
+          <circle cx="684" cy="500" r="4"/><circle cx="827" cy="500" r="4"/>
+          <circle cx="1058" cy="525" r="3"/><circle cx="1095" cy="525" r="3"/>
+        </g>
+        <path d="M0 589q239-30 460 4t470-2q264-39 510 4v55H0z" fill="#f3f2f7"/>
+      </svg>
+      <svg class="sleigh" viewBox="0 0 170 62" aria-hidden="true">
+        <g fill="none" stroke="#f4d99e" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M37 33h72l-9 13H48z" fill="#ad5260" stroke-width="2"/>
+          <path d="M49 32q7-15 18-7l10 8M103 32q-4-10-12-10" stroke-width="2"/>
+          <path d="M39 47q17 8 40 4 21-4 38-1" stroke-width="2"/>
+          <path d="M39 15q8-11 13 0m-8 1 4 8m58-10q-8-10-12 0m8 2-3 8" stroke-width="2"/>
+          <path d="M55 32 41 22m61 10 16-10" stroke-width="1.5"/>
+        </g>
+        <g class="sleigh-santa">
+          <path d="M77 28q1-13 10-13t11 13l-3 7H79z" fill="#a83c51" stroke="#f4d99e" stroke-width="1.5"/>
+          <circle cx="87" cy="16" r="7" fill="#f4d0b4"/>
+          <path d="m80 13 2-9q7-6 14 0l3 9z" fill="#a83c51" stroke="#f4d99e" stroke-width="1.5"/>
+          <path d="M80 12h18" stroke="#fff6ec" stroke-width="3"/>
+          <path d="M81 19q6 5 12 0l5 7q-11 7-22 0z" fill="#fff6ec"/>
+          <circle cx="84" cy="16" r="1" fill="#422e39"/><circle cx="90" cy="16" r="1" fill="#422e39"/>
+        </g>
+        <g class="sleigh-gifts" stroke="#fff0b7" stroke-width="1">
+          <path d="M103 25h15v12h-15z" fill="#397a64"/><path d="M110 25v12m-7-8h15" fill="none"/>
+          <path d="M121 29h11v9h-11z" fill="#d6a94f"/><path d="M126 29v9m-5-5h11" fill="none"/>
+        </g>
+        <circle cx="71" cy="18" r="2" fill="#fff0b7"/><path d="m31 15 3 6 6 2-6 2-3 6-2-6-6-2 6-2z" fill="#ffe8aa"/>
+      </svg>
+      <div class="foreground-pines"></div>
+    </div>
+    <div class="opening-copy">
+      <svg class="opening-tree" viewBox="0 0 180 220" role="img" aria-label="Evergreen, a smiling Christmas tree">
+        <path class="opening-tree-arms" d="m48 112-24-9m108 9 24-9"/>
+        <path class="opening-tree-shape" d="m90 35-36 47h18l-34 42h29l-45 50h54v27h28v-27h54l-45-50h29l-34-42h18z"/>
+        <path class="opening-tree-highlight" d="m90 43-27 36h15l-30 38h25l-38 42m55-116 27 36h-15l30 38h-25l38 42"/>
+        <path class="opening-tree-lights" d="M70 83q34 14 40 37t-42 10q-13-1-1 22t40 13"/>
+        <circle class="opening-tree-ornament" cx="81" cy="91" r="5"/>
+        <circle class="opening-tree-ornament berry" cx="112" cy="117" r="5"/>
+        <circle class="opening-tree-ornament blue" cx="69" cy="136" r="5"/>
+        <circle class="opening-tree-ornament" cx="105" cy="153" r="5"/>
+        <circle class="opening-tree-eye" cx="80" cy="121" r="2.5"/>
+        <circle class="opening-tree-eye" cx="101" cy="121" r="2.5"/>
+        <path class="opening-tree-smile" d="M84 131q7 8 14 0"/>
+        <path class="opening-tree-trunk" d="M80 192h20v23H80z"/>
+        <path class="opening-tree-star" d="m90 3 5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+      </svg>
+      <p class="eyebrow"><span></span> A WINTER TALE TOLD BY EVERGREEN <span></span></p>
+      <h1 id="opening-title">EVERGREEN'S<br><em>CHRISTMAS</em></h1>
+      <p class="opening-subtitle">I'm a little tree with one very big Christmas wish.</p>
+      <button class="enter-button" id="enter-world" type="button">MEET EVERGREEN <span aria-hidden="true">↗</span></button>
+      <p class="opening-note">Come make a little magic with me <span>✦</span></p>
+    </div>
+    <div class="opening-coordinate" aria-hidden="true">NORTH POLE · 24° 12′ N</div>
+    <div class="opening-hint" aria-hidden="true"><span></span> FOLLOW THE LIGHTS</div>
+  </section>
+
+  <main class="world" id="world" hidden>
+    <header class="world-header">
+      <a class="wordmark" href="#village" aria-label="Evergreen's Christmas world"><span class="wordmark-star">✳</span><span>EVERGREEN'S<br><b>CHRISTMAS WORLD</b></span></a>
+      <p class="world-time"><span class="live-dot"></span> EVERGREEN'S FIRST CHRISTMAS <span class="header-divider">/</span> CHRISTMAS EVE</p>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Play Evergreen's Christmas carol" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">PLAY MUSIC</span></button>
+      <label class="volume-control" aria-label="Music volume"><span>VOL</span><input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume"></label>
+    </header>
+
+    <section class="village" id="village" aria-label="Evergreen's interactive Christmas village">
+      <div class="village-heading">
+        <p class="eyebrow">MEET EVERGREEN, THE TREE WHO BELIEVES IN LITTLE WISHES</p>
+        <h2>I'm Evergreen. <em>Let's make a little magic.</em></h2>
+        <p>My village is yours to explore—every light has a story.</p>
+      </div>
+      <div class="village-art">
+        <div class="village-moon" aria-hidden="true"><span></span></div>
+        <div class="village-cloud village-cloud-one" aria-hidden="true"></div>
+        <div class="village-cloud village-cloud-two" aria-hidden="true"></div>
+        <div class="village-sky-glow" aria-hidden="true"></div>
+        <svg class="village-landscape" viewBox="0 0 1440 690" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snowy village of glowing cottages, fir trees, and a winding path">
+          <defs>
+            <linearGradient id="villageSky" x2="0" y2="1"><stop stop-color="#22203e"/><stop offset=".62" stop-color="#4c3b64"/><stop offset="1" stop-color="#987b92"/></linearGradient>
+            <linearGradient id="cottageWall" x2="0" y2="1"><stop stop-color="#997889"/><stop offset="1" stop-color="#63566f"/></linearGradient>
+            <linearGradient id="lanternLight" x2="0" y2="1"><stop stop-color="#fff4ba"/><stop offset="1" stop-color="#f9a34e"/></linearGradient>
+            <filter id="warmGlow"><feGaussianBlur stdDeviation="17"/></filter>
+          </defs>
+          <rect width="1440" height="690" fill="url(#villageSky)"/>
+          <path d="M0 349 183 199l114 88 164-199 184 226 142-176 128 119 173-200 174 190 96-85 182 158v250H0z" fill="#24233c"/>
+          <path d="m0 395 198-142 147 92 159-184 193 202 154-134 173 158 174-185 145 153 97-76v258H0z" fill="#37334f"/>
+          <path d="M0 446q214-65 429 2t461-1q275-68 550 3v240H0z" fill="#aeb6cc"/>
+          <path d="M0 518q220-56 434 7t447-3q280-55 559 4v164H0z" fill="#e6e5ed"/>
+          <g class="village-distant-lights" fill="#ffd591">
+            <circle cx="165" cy="395" r="3"/><circle cx="224" cy="371" r="3"/><circle cx="1200" cy="397" r="3"/><circle cx="1290" cy="377" r="3"/>
+          </g>
+          <g class="warm-halo" fill="#ffb663" filter="url(#warmGlow)" opacity=".42">
+            <ellipse cx="350" cy="444" rx="95" ry="67"/><ellipse cx="720" cy="414" rx="116" ry="78"/>
+            <ellipse cx="1092" cy="443" rx="97" ry="64"/><ellipse cx="910" cy="484" rx="50" ry="40"/>
+          </g>
+          <g stroke="#d9d4e1" stroke-width="4" stroke-linejoin="round">
+            <path d="m251 464 100-111 104 111v112H251z" fill="url(#cottageWall)"/>
+            <path d="m232 466 119-128 120 128-21 8-99-103-98 103z" fill="#e9e9f1"/>
+            <path d="M288 489h36v48h-36zm91 0h36v48h-36z" fill="url(#lanternLight)" stroke="#c9956f"/>
+            <path d="m579 425 141-151 144 151v169H579z" fill="#766278"/>
+            <path d="m552 427 168-178 169 178-22 9-147-141-146 141z" fill="#f5f0f4"/>
+            <path d="M604 406h231v21H604z" fill="#bb8291"/>
+            <path d="M619 457h48v60h-48zm151 0h48v60h-48z" fill="url(#lanternLight)" stroke="#cb976e"/>
+            <path d="M690 510h57v85h-57z" fill="#443950"/>
+            <path d="m992 466 97-105 101 105v119H992z" fill="#806b7c"/>
+            <path d="m971 468 118-124 121 124-19 8-102-100-100 100z" fill="#f0edf3"/>
+            <path d="M1022 491h37v49h-37zm73 0h37v49h-37z" fill="url(#lanternLight)" stroke="#c9956f"/>
+          </g>
+          <g fill="#1e3036">
+            <path d="m54 554 58-154 61 154h-35l43 67H46l45-67z"/>
+            <path d="m205 563 41-110 43 110h-25l33 51h-98l34-51z"/>
+            <path d="m443 563 43-115 46 115h-27l34 52h-102l36-52z"/>
+            <path d="m875 573 57-152 59 152h-34l43 64H866l45-64z"/>
+            <path d="m1200 558 50-134 53 134h-31l38 59h-91l39-59z"/>
+            <path d="m1331 571 42-113 44 113h-25l32 49h-95l33-49z"/>
+          </g>
+          <g fill="#fbf8ff" opacity=".82">
+            <path d="m81 477 31-82 32 82z"/><path d="m900 493 32-83 33 83z"/><path d="m1225 478 25-67 27 67z"/>
+          </g>
+          <g transform="translate(1280 547)" stroke="#dfe4eb" stroke-width="5" stroke-linecap="round">
+            <path d="M0 0v47q0 12 12 12h2" fill="none"/>
+            <path d="M0 0v47q0 12 12 12h2" fill="none" stroke="#c95862" stroke-dasharray="6 7"/>
+          </g>
+          <circle cx="720" cy="313" r="3" fill="#fff3d1"/><circle cx="716" cy="324" r="2" fill="#fff3d1"/>
+          <path d="M0 613q239-45 436 4t452-3q298-42 552 4v72H0z" fill="#f3f2f7"/>
+          <path d="M660 690q75-82 29-134t52-72q70 32 43 87t91 119z" fill="#d0cede" opacity=".65"/>
+          <g fill="#ffe5a7"><circle cx="304" cy="512" r="3"/><circle cx="397" cy="512" r="3"/><circle cx="643" cy="482" r="4"/><circle cx="794" cy="482" r="4"/><circle cx="1040" cy="515" r="3"/><circle cx="1110" cy="515" r="3"/></g>
+        </svg>
+
+        <div class="nativity-scene" role="img" aria-label="The Christmas crib: Mary and Joseph beside baby Jesus in a manger">
+          <svg viewBox="0 0 240 170" aria-hidden="true">
+            <path class="crib-star-rays" d="M120 2v17m-22-5 9 12m35-12-10 12m-28-24 5 17m22-17-5 17"/>
+            <path class="crib-star" d="m120 8 5 12 13 1-10 8 3 13-11-7-11 7 4-13-11-8 13-1z"/>
+            <path d="m18 77 102-60 102 60-9 6-93-53-93 53z" fill="#654344" stroke="#d1a878" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M43 78v69m154-69v69M42 147h156" fill="none" stroke="#79534a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M55 142q65-12 130 0l-9 11H65z" fill="#d1a45e"/>
+            <path d="M91 129h58l-8 19H99z" fill="#91604a" stroke="#f0cf91" stroke-width="2"/>
+            <path d="M96 129q24-10 48 0" fill="none" stroke="#efcf8d" stroke-width="3"/>
+            <ellipse cx="120" cy="121" rx="15" ry="7" fill="#fff3d3"/>
+            <circle cx="120" cy="116" r="7" fill="#f2c9a2"/>
+            <path d="M108 119q12-8 24 0v7h-24z" fill="#d5b6d8"/>
+            <path d="M77 87q14 0 17 15l4 28q-18 9-34-2l4-29q1-9 9-12z" fill="#7189b1"/>
+            <circle cx="78" cy="81" r="9" fill="#e8bd9b"/>
+            <path d="M68 81q1-14 13-12 8 2 8 10l-7-4-8 8z" fill="#e8dfd3"/>
+            <path d="M164 88q13 2 15 17l1 25q-18 8-34-1l5-30q2-9 13-11z" fill="#84604d"/>
+            <circle cx="164" cy="81" r="9" fill="#d4a77e"/>
+            <path d="M154 79q3-13 13-11 9 1 9 11l-9-5-8 6z" fill="#785447"/>
+            <path d="M184 83v54m-6-43h12" fill="none" stroke="#8f694b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="47" cy="137" r="8" fill="#f1eee7"/><circle cx="56" cy="136" r="7" fill="#fff"/><path d="M44 129q8-9 15-1" fill="none" stroke="#c7a978" stroke-width="2"/>
+          </svg>
+          <span class="crib-caption">THE CHRISTMAS CRIB</span>
+        </div>
+
+        <svg class="storybook-snowman" viewBox="0 0 70 110" aria-hidden="true">
+          <ellipse cx="36" cy="104" rx="28" ry="5" fill="#536176" opacity=".3"/>
+          <path d="m22 63-17-12m43 12 17-13" fill="none" stroke="#785440" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="35" cy="78" r="25" fill="#f7f7f8" stroke="#cdd5e0" stroke-width="2"/>
+          <circle cx="35" cy="43" r="18" fill="#fff" stroke="#d4dbe3" stroke-width="2"/>
+          <path d="M18 37q17-9 34 0l-2 5H20z" fill="#ae4859"/><path d="M19 54q16 7 32 0v7q-16 8-32 0z" fill="#ae4859"/>
+          <path d="M26 27h19l4 4H23z" fill="#42384c"/><path d="m29 27 3-9h9l3 9z" fill="#514454"/>
+          <circle cx="29" cy="42" r="2" fill="#393643"/><circle cx="41" cy="42" r="2" fill="#393643"/>
+          <path d="m35 45 12 3-12 4z" fill="#e8a65b"/>
+          <circle cx="35" cy="73" r="2.5" fill="#55515d"/><circle cx="35" cy="82" r="2.5" fill="#55515d"/>
+        </svg>
+        <button class="place-pin toy-pin" type="button" data-place="toy" aria-label="Visit the Toy Shop"><span class="pin-light"></span><span class="pin-label">THE TOY SHOP <b>↗</b></span></button>
+        <button class="place-pin bakery-pin" type="button" data-place="bakery" aria-label="Visit the Christmas Bakery"><span class="pin-light"></span><span class="pin-label">THE BAKERY <b>↗</b></span></button>
+        <button class="place-pin music-pin" type="button" data-place="music" aria-label="Visit the Music House"><span class="pin-light"></span><span class="pin-label">MUSIC HOUSE <b>↗</b></span></button>
+        <button class="place-pin garden-pin" type="button" data-place="garden" aria-label="Visit the Snowman's Garden"><span class="pin-light"></span><span class="pin-label">SNOWMAN'S GARDEN <b>↗</b></span></button>
+        <div class="evergreen-halo" aria-hidden="true"></div>
+        <button class="tree-pin" id="tree-pin" type="button" aria-label="Visit Evergreen at the center of the village and add your wish">
+          <span class="tree-pin-star">✦</span><span class="tree-pin-branches"><span class="tree-pin-face"><i></i><i></i><b></b></span></span><span class="tree-pin-trunk"></span>
+          <span class="tree-pin-label">EVERGREEN · WISH HERE <b>↗</b></span>
+        </button>
+        <button class="lamp-pin" type="button" data-place="garden" aria-label="Visit the snowy garden"><span class="lamp-halo"></span><span class="lamp-post"></span><span class="lamp-head"></span></button>
+        <div class="village-front-snow" aria-hidden="true"></div>
+      </div>
+
+      <div class="village-footer">
+        <div class="village-instruction"><span class="instruction-star">✦</span><span><b>TAKE YOUR TIME.</b><br>There is magic tucked into every corner.</span></div>
+        <div class="village-locations"><span>FOLLOW THE GLOW</span><span class="location-dot"></span><span>MAKE A LITTLE WISH</span><span class="location-dot"></span><span>STAY AWHILE</span></div>
+        <button class="wish-shortcut" id="wish-shortcut" type="button"><span>✧</span> Leave a wish on the tree <b>↗</b></button>
+      </div>
+
+      <button class="tree-companion" id="tree-companion" type="button" aria-label="Evergreen says: Hello, I'm Evergreen! Click to hear a little story.">
+        <span class="tree-bubble" id="tree-bubble" aria-live="polite">Hello, I'm Evergreen! I'm so glad you're here.</span>
+        <svg class="tree-figure" viewBox="0 0 120 154" aria-hidden="true">
+          <ellipse cx="60" cy="147" rx="34" ry="5" fill="#101321" opacity=".3"/>
+          <path d="m33 76-17-10m71 10 17-10" fill="none" stroke="#28644d" stroke-width="8" stroke-linecap="round"/>
+          <path d="m60 14-24 32h13L27 72h18L14 111h39v24h14v-24h39L75 72h18L71 46h13z" fill="#27614e" stroke="#17483d" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m60 23-17 22h12L36 69h15l-23 35m32-81 17 22H65l19 24H69l23 35" fill="none" stroke="#49846a" stroke-width="2" opacity=".7"/>
+          <path d="M42 48q20 9 23 22t-24 9q-9 1 0 15t29 10" fill="none" stroke="#f4d58e" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="47" cy="83" r="4" fill="#efcf87"/><circle cx="74" cy="72" r="4" fill="#da7880"/><circle cx="67" cy="105" r="4" fill="#a9d8e0"/>
+          <circle cx="51" cy="89" r="2" fill="#fff4df"/><circle cx="68" cy="89" r="2" fill="#fff4df"/>
+          <path d="M55 97q5 6 10 0" fill="none" stroke="#fff4df" stroke-width="2" stroke-linecap="round"/>
+          <path d="m60 1 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#ffe6a3" stroke="#fff3be" stroke-width="1"/>
+          <path d="M54 135h12v12H54z" fill="#765243"/>
+        </svg>
+        <span class="music-note music-note-one" aria-hidden="true">♪</span>
+        <span class="music-note music-note-two" aria-hidden="true">♫</span>
+        <span class="tree-name"><span></span> EVERGREEN · YOUR CHRISTMAS TREE</span>
+      </button>
+      <button class="santa-companion" id="santa-companion" type="button" aria-label="Santa says: Ho Ho Ho! Evergreen and I have a Christmas surprise for you. Click to read Santa's note.">
+        <span class="santa-bubble">Ho Ho Ho! Evergreen and I have a Christmas surprise for you.</span>
+        <svg class="santa-figure" viewBox="0 0 102 128" aria-hidden="true">
+          <ellipse cx="53" cy="119" rx="34" ry="6" fill="#101321" opacity=".3"/>
+          <path d="M25 67Q14 79 19 112q31 19 65 0 4-36-14-48z" fill="#a83c51"/>
+          <path d="M19 97q33 14 67 0l-2 17q-32 16-63 0z" fill="#f5eee4"/>
+          <path d="M21 83q-11 13-7 27 10 5 17-5l-2-18zM78 83q12 13 8 27-9 5-17-5l2-18z" fill="#f4eee8"/>
+          <path d="M30 46q0-24 23-25 23 0 23 25v29q-22 16-46 0z" fill="#f4d0b4"/>
+          <path d="M22 49q-8 12 1 32 8 8 14-1l-1-26zM80 49q8 12-1 32-8 8-14-1l1-26z" fill="#fff6ec"/>
+          <path d="M30 20 24 11q29-21 54 1l-7 10z" fill="#a83c51"/>
+          <path d="M19 23q32-8 62 0l-4 12q-26-8-54 0z" fill="#fff6ec"/>
+          <circle cx="79" cy="9" r="8" fill="#fff6ec"/>
+          <ellipse cx="53" cy="61" rx="24" ry="20" fill="#fff6ec"/>
+          <ellipse cx="53" cy="47" rx="23" ry="19" fill="#f4d0b4"/>
+          <path d="M29 60q8-11 20-6 7 3 8 13-14 3-28-7zm47 0q-8-11-20-6-7 3-8 13 14 3 28-7z" fill="#fff6ec"/>
+          <circle cx="44" cy="44" r="2" fill="#422e39"/><circle cx="62" cy="44" r="2" fill="#422e39"/>
+          <path d="M48 54q5 4 10 0" fill="none" stroke="#a86162" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="53" cy="53" r="4" fill="#de8e7e"/>
+          <path d="M32 73q20 13 41 0" fill="none" stroke="#c7b2a1" stroke-width="3" stroke-linecap="round"/>
+          <path d="m37 69-2 5m10-4-1 5m12-5 1 5m9-7 3 5" stroke="#c7b2a1" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="santa-name"><span></span> SANTA · EVERGREEN'S FRIEND</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="letter-overlay" id="letter-overlay" hidden>
+    <button class="letter-scrim" data-close-letter aria-label="Close Evergreen's note"></button>
+    <article class="tree-note" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <button class="close-button letter-close" data-close-letter aria-label="Close Evergreen's note">×</button>
+      <p class="eyebrow">A NOTE FROM EVERGREEN</p>
+      <h2 id="letter-title">A little <em>Christmas magic.</em></h2>
+      <p id="letter-message"></p>
+      <div class="letter-signature">With warm wishes and twinkling lights,<br><span>Evergreen <i>✦</i></span></div>
+      <div class="letter-flourish" aria-hidden="true">✦　·　❄　·　✦</div>
+    </article>
+  </div>
+
+  <div class="letter-overlay" id="santa-note-overlay" hidden>
+    <button class="letter-scrim" data-close-santa-note aria-label="Close Santa's note"></button>
+    <article class="tree-note santa-note" role="dialog" aria-modal="true" aria-labelledby="santa-note-title">
+      <button class="close-button letter-close" data-close-santa-note aria-label="Close Santa's note">×</button>
+      <p class="eyebrow">A NOTE FROM THE NORTH POLE</p>
+      <h2 id="santa-note-title">A little <em>Christmas surprise.</em></h2>
+      <p>Evergreen has been growing all year just to share a little joy with you. Leave a wish on his branches, and I'll make sure there's a present waiting underneath.</p>
+      <div class="letter-signature">With a very merry ho ho ho,<br><span>Santa Claus <i>✦</i></span></div>
+      <div class="letter-flourish" aria-hidden="true">✦　·　❄　·　✦</div>
+    </article>
+  </div>
+
+  <div class="story-overlay" id="story-overlay" hidden>
+    <button class="story-scrim" data-close-story aria-label="Close the scene"></button>
+    <section class="story-panel" role="dialog" aria-modal="true" aria-labelledby="story-title">
+      <button class="close-button" data-close-story aria-label="Close scene">×</button>
+      <div class="story-art" id="story-art" aria-hidden="true"></div>
+      <div class="story-content">
+        <p class="eyebrow" id="story-eyebrow"></p>
+        <h2 id="story-title"></h2>
+        <p class="story-description" id="story-description"></p>
+        <p class="story-tree-voice" id="story-tree-voice"></p>
+        <div class="story-interaction" id="story-interaction"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tree-overlay" id="tree-overlay" hidden>
+    <button class="tree-scrim" data-close-tree aria-label="Close the wishing tree"></button>
+    <section class="tree-panel" role="dialog" aria-modal="true" aria-labelledby="tree-title">
+      <button class="close-button" data-close-tree aria-label="Close wishing tree">×</button>
+      <div class="tree-art-panel">
+        <p class="eyebrow">EVERGREEN'S LITTLE WINTER WONDERLAND</p>
+        <div class="living-tree" id="living-tree">
+          <div class="tree-star">✦</div>
+          <div class="tree-tier tier-one"></div><div class="tree-tier tier-two"></div><div class="tree-tier tier-three"></div>
+          <div class="tree-face" aria-hidden="true"><i></i><i></i><b></b></div>
+          <div class="tree-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
+          <div class="tree-trunk"></div><div class="tree-lights" id="tree-lights"></div>
+          <div class="tree-ornaments" id="tree-ornaments"></div>
+          <div class="tree-shadow"></div>
+          <div class="tree-present present-one"><span></span></div><div class="tree-present present-two"><span></span></div>
+        </div>
+        <div class="tree-effect-controls" aria-label="Tree light effects">
+          <button type="button" class="effect-button active" data-effect="glow" aria-pressed="true">GLOW</button>
+          <button type="button" class="effect-button" data-effect="twinkle" aria-pressed="false">TWINKLE</button>
+          <button type="button" class="effect-button" data-effect="candle" aria-pressed="false">CANDLELIGHT</button>
+        </div>
+        <button class="snow-toggle" id="tree-snow-toggle" type="button" aria-pressed="true"><span>❄</span> Snowfall <b>ON</b></button>
+      </div>
+      <div class="tree-copy">
+        <p class="eyebrow">A CHRISTMAS TREE THAT REMEMBERS</p>
+        <h2 id="tree-title">Evergreen's <em>wish tree.</em></h2>
+        <p class="tree-intro">I'm Evergreen. Hang a wish on my branches, then choose a carol to light up my winter night.</p>
+        <button class="tree-music-button" id="tree-music-toggle" type="button" aria-label="Play Evergreen's Christmas carol" aria-pressed="false"><span aria-hidden="true">♫</span><span>PLAY MY CHRISTMAS CAROL</span></button>
+        <form class="wish-form" id="wish-form">
+          <label for="wish-input">YOUR WISH, IN YOUR OWN WORDS</label>
+          <textarea id="wish-input" name="wish" rows="3" maxlength="160" placeholder="May the coming year bring..." required></textarea>
+          <div class="wish-form-bottom">
+            <label class="color-label" for="ornament-color">ORNAMENT</label>
+            <select id="ornament-color" name="color" aria-label="Choose ornament colour">
+              <option value="gold">Champagne gold</option><option value="ruby">Winter berry</option><option value="ice">Icy blue</option><option value="violet">Violet dusk</option>
+            </select>
+            <button type="submit" class="wish-submit">HANG YOUR WISH <span>↗</span></button>
+          </div>
+        </form>
+        <div class="wish-readout" id="wish-readout" role="status" aria-live="polite">Your wish will find its place among the stars.</div>
+        <div class="saved-wishes">
+          <div class="saved-wishes-heading"><span>WISHES ON THIS TREE</span><span id="wish-count">0 wishes</span></div>
+          <div class="wish-list" id="wish-list"></div>
+        </div>
+        <p class="privacy-note"><span>✧</span> Your wishes stay right here, saved in this browser.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
